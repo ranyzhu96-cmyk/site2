@@ -1,0 +1,962 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林舟 · 产品3D结构设计师</title>
+<meta name="description" content="产品3D结构设计师个人作品集，面向制造业B端客户，承接产品结构设计、3D建模、手板跟产等业务。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312395f'/%3E%3Ctext x='32' y='43' font-size='26' font-weight='700' text-anchor='middle' fill='%23fff' font-family='Arial'%3E3D%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   产品3D结构设计师 · 作品集网站（单文件版）
+   - 本地双击 index.html 即可预览全部页面与效果（使用内置数据）
+   - 线上部署后自动读取 works.json（由后台 CMS 编辑同步）
+   - 替换位置：页面文案、images/ 目录占位图、works.json 作品数据
+   ============================================================ */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#152a3d; --ink-2:#5b6b7c; --ink-3:#8b99a8;
+  --primary:#12395f; --primary-2:#0c2742; --accent:#c8a37c; --accent-ink:#8a6a45; --accent-soft:rgba(200,163,124,.16);
+  --line:#e4e9ef;
+  --shadow-sm:0 1px 2px rgba(15,40,70,.06); --shadow-md:0 12px 32px rgba(15,40,70,.10); --shadow-lg:0 24px 52px rgba(15,40,70,.16);
+  --radius:16px; --nav-h:72px;
+  --py-a:0px; --py-b:0px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul,ol{list-style:none}
+::selection{background:rgba(200,163,124,.35)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.container{width:min(1180px,92%);margin-inline:auto}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:all .25s ease;line-height:1.4}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,57,95,.28)}
+.btn-accent{background:var(--accent);color:#16283a}
+.btn-accent:hover{background:#b8926a;transform:translateY(-2px);box-shadow:0 10px 24px rgba(200,163,124,.4)}
+.btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.7)}
+.btn-outline{border:1px solid var(--line);color:var(--primary);background:var(--surface)}
+.btn-outline:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-small{padding:9px 20px;font-size:14px}
+
+/* ---------- 区块通用 ---------- */
+.section{padding:clamp(64px,9vw,108px) 0}
+.section.stack{padding-top:48px}
+.section-tint{background:#eef2f6}
+.sec-head{max-width:660px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.01em;margin:14px 0 12px}
+.sec-head p{color:var(--ink-2);font-size:15.5px}
+.sec-more{display:flex;justify-content:center;margin-top:44px}
+.chip{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;font-size:12.5px;letter-spacing:.08em;font-weight:600;color:var(--primary);background:var(--accent-soft)}
+.chip-dark{border:1px solid rgba(255,255,255,.3);color:#e8eef5;background:rgba(255,255,255,.06)}
+.grid{display:grid;gap:28px}
+.grid-2{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 导航栏（滚动后毛玻璃半透明） ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;color:var(--ink);background:transparent;border-bottom:1px solid transparent;transition:background .35s ease,box-shadow .35s ease,color .35s ease,border-color .35s ease}
+body.route-home .nav{color:#fff}
+.nav--scrolled{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom-color:var(--line);box-shadow:0 6px 24px rgba(15,40,70,.06);color:var(--ink)}
+body.route-home .nav--scrolled{color:var(--ink)}
+.nav-in{display:flex;align-items:center;gap:28px;height:var(--nav-h)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.01em;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(150deg,var(--accent),#b8926a);color:#16283a;display:grid;place-items:center;font-size:12.5px;font-weight:800;letter-spacing:.02em;flex:none}
+.nav-links{margin-left:auto;display:flex;gap:6px}
+.nav-links a{padding:8px 14px;border-radius:999px;font-size:15px;font-weight:500;opacity:.85;transition:all .25s ease}
+.nav-links a:hover{opacity:1;background:rgba(18,57,95,.06)}
+.nav-links a.active{opacity:1;font-weight:600;color:var(--primary);background:rgba(18,57,95,.08)}
+body.route-home .nav-links a:hover{background:rgba(255,255,255,.14)}
+body.route-home .nav-links a.active{color:#fff;background:rgba(255,255,255,.18)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.hamburger{display:none;width:42px;height:42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.hamburger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s ease}
+.hamburger.open span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.hamburger.open span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.drawer{position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:10px 6% 24px;display:none;flex-direction:column;gap:2px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s ease,opacity .3s ease,visibility .3s;z-index:59}
+.drawer.open{transform:none;opacity:1;visibility:visible}
+.drawer a{padding:14px 6px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}
+.drawer a:last-of-type{border-bottom:none}
+.drawer .btn{margin-top:12px;justify-content:center}
+
+/* ---------- 首页英雄区（低饱和渐变 + 滚动视差） ---------- */
+.hero{position:relative;min-height:94vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(150deg,#0a1f38 0%,#12395f 48%,#1b4f80 100%);color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse at 30% 18%,#000,transparent 72%);mask-image:radial-gradient(ellipse at 30% 18%,#000,transparent 72%);z-index:0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(to top,rgba(5,16,30,.4),transparent);z-index:1}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.38;pointer-events:none;will-change:transform;z-index:0}
+.blob-1{width:560px;height:560px;top:-160px;right:-140px;background:radial-gradient(circle at 35% 35%,rgba(200,163,124,.5),rgba(200,163,124,0) 70%);transform:translate3d(0,var(--py-a),0)}
+.blob-2{width:640px;height:640px;bottom:-240px;left:-180px;background:radial-gradient(circle at 60% 40%,rgba(93,156,215,.38),rgba(93,156,215,0) 70%);transform:translate3d(0,var(--py-b),0)}
+.hero-in{position:relative;z-index:2;padding:130px 0 90px}
+.hero-copy{max-width:780px}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.7rem);line-height:1.16;letter-spacing:-.015em;font-weight:700;margin:20px 0 20px}
+.hero h1 em{font-style:normal;color:#d9b98f}
+.lead{font-size:clamp(1rem,1.6vw,1.15rem);color:rgba(232,238,245,.85);max-width:580px}
+.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:clamp(24px,5vw,64px);margin-top:56px;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:#fff;letter-spacing:.01em;line-height:1.2}
+.hero-stats span{font-size:13px;color:rgba(232,238,245,.72)}
+.hero-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);z-index:2;animation:floaty 2.6s ease-in-out infinite;display:grid;place-items:center}
+.hero-scroll svg{width:22px;height:22px}
+@keyframes floaty{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+/* ---------- 作品卡片（悬浮上浮 + 微光渐变） ---------- */
+.work-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative;display:block;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.work-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(200,163,124,.5)}
+.work-card::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(200,163,124,.16) 50%,transparent 80%);opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:1}
+.work-card:hover::after{opacity:1}
+.card-media{aspect-ratio:4/3;overflow:hidden;background:#e8edf3}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.work-card:hover .card-media img{transform:scale(1.04)}
+.card-body{padding:22px 24px 24px;position:relative;z-index:2}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.card-year{font-size:13px;color:var(--ink-3)}
+.card-body h3{font-size:1.15rem;margin:6px 0 8px;font-weight:650;letter-spacing:-.005em}
+.card-body p{font-size:14px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mini-tag{font-size:12px;color:var(--ink-3);border:1px solid var(--line);padding:3px 10px;border-radius:999px;font-style:normal}
+
+/* ---------- 页头（作品/关于/服务/联系） ---------- */
+.page-head{background:linear-gradient(150deg,#0d2740,#1a4a78);color:#fff;padding:150px 0 64px;position:relative;overflow:hidden}
+.page-head::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 75%)}
+.page-head .container{position:relative;z-index:1}
+.page-head h1{font-size:clamp(2rem,4.4vw,2.9rem);margin:14px 0 12px;letter-spacing:-.01em}
+.page-head p{color:rgba(232,238,245,.8);max-width:560px}
+
+/* ---------- 筛选与分页 ---------- */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 40px}
+.filter-btn{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:14px;transition:all .25s ease}
+.filter-btn:hover{border-color:var(--primary);color:var(--primary)}
+.filter-btn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pager{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:48px;flex-wrap:wrap}
+.pg-btn{min-width:40px;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-size:14px;transition:all .25s ease;color:var(--ink-2)}
+.pg-btn:hover:not(:disabled){border-color:var(--primary);color:var(--primary)}
+.pg-btn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pg-btn:disabled{opacity:.4;cursor:not-allowed}
+.empty{padding:70px 0;text-align:center;color:var(--ink-3)}
+
+/* ---------- 作品详情 ---------- */
+.detail-hero{background:linear-gradient(150deg,#0d2740,#14395f 60%,#1a4a78);color:#fff;padding:140px 0 56px;position:relative;overflow:hidden}
+.detail-hero .container{position:relative;z-index:1}
+.breadcrumb{font-size:13px;color:rgba(232,238,245,.75);margin-bottom:16px}
+.breadcrumb a{color:var(--accent)}
+.breadcrumb a:hover{text-decoration:underline}
+.detail-title{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.01em}
+.detail-meta{display:flex;gap:14px 26px;flex-wrap:wrap;margin-top:22px}
+.d-meta{display:inline-flex;align-items:baseline;gap:8px;font-size:13.5px;color:rgba(232,238,245,.72)}
+.d-meta b{font-weight:600;color:#fff;font-size:14.5px}
+.cover-img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow-lg);margin-top:40px;border:1px solid rgba(255,255,255,.14)}
+.detail-sec{padding:clamp(56px,8vw,88px) 0}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:0 0 48px}
+.info-cell{background:var(--surface);padding:18px 20px}
+.info-cell span{font-size:12px;color:var(--ink-3);letter-spacing:.05em}
+.info-cell b{display:block;font-size:15px;font-weight:600;margin-top:4px;line-height:1.5}
+.sec-title{font-size:1.5rem;margin-bottom:20px;position:relative;padding-left:16px;letter-spacing:-.005em}
+.sec-title::before{content:"";position:absolute;left:0;top:.3em;bottom:.3em;width:4px;border-radius:2px;background:linear-gradient(var(--accent),#d9b98f)}
+.overview p{white-space:pre-line;color:var(--ink-2);font-size:15.5px;max-width:840px;line-height:1.9}
+.hl-wrap{margin:48px 0}
+.hl-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.hl-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:14px;align-items:flex-start}
+.hl-num{font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;margin-top:2px}
+.hl-card p{font-size:14px;color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:6px}
+.g-item{overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:zoom-in;position:relative}
+.g-item:first-child{grid-column:1/-1}
+.g-item img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .45s ease}
+.g-item:first-child img{aspect-ratio:16/7}
+.g-item:hover img{transform:scale(1.03)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px}
+.pn-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 22px;transition:all .25s ease;display:flex;flex-direction:column;gap:6px}
+.pn-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.pn-card.next{text-align:right}
+.pn-label{font-size:12px;color:var(--ink-3);letter-spacing:.08em}
+.pn-card b{font-size:15px;font-weight:600}
+
+/* ---------- 关于我 ---------- */
+.about-intro{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;margin-bottom:64px}
+.avatar{aspect-ratio:1;border-radius:22px;overflow:hidden;background:linear-gradient(150deg,#12395f,#1b4f80);box-shadow:var(--shadow-lg)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.about-intro h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:16px;letter-spacing:-.01em}
+.about-intro p{color:var(--ink-2);font-size:15.5px;margin-bottom:14px;max-width:640px}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.sk-head{display:flex;justify-content:space-between;align-items:baseline}
+.sk-head b{font-size:14.5px;font-weight:600}
+.sk-head span{font-size:13px;color:var(--ink-3)}
+.bar{height:6px;border-radius:3px;background:#e8edf3;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;width:0;background:linear-gradient(90deg,var(--primary),#2f6ea8);transition:width .6s ease .1s}
+.reveal.in .bar i{width:var(--w)}
+.tl{border-left:2px solid var(--line);padding-left:28px;display:grid;gap:30px;margin-top:8px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-35px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl-year{font-size:13px;font-weight:600;color:var(--accent-ink);letter-spacing:.03em}
+.tl-item h4{font-size:16.5px;margin:4px 0 8px}
+.tl-item p{font-size:14.5px;color:var(--ink-2);max-width:640px}
+
+/* ---------- 服务 / 核心能力 ---------- */
+.svc-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.svc-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 28px;transition:all .3s ease;position:relative;overflow:hidden}
+.svc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(200,163,124,.5)}
+.svc-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(150deg,var(--primary),#24517f);color:#fff;display:grid;place-items:center;margin-bottom:18px}
+.svc-icon svg{width:24px;height:24px}
+.svc-card h3{font-size:1.15rem;margin-bottom:10px}
+.svc-card>p{color:var(--ink-2);font-size:14.5px}
+.svc-list{margin-top:16px;display:grid;gap:9px;font-size:13.5px;color:var(--ink-2)}
+.svc-list li{display:flex;gap:8px;align-items:flex-start}
+.svc-list svg{width:15px;height:15px;color:var(--accent-ink);flex:none;margin-top:4px}
+
+/* ---------- 合作流程 ---------- */
+.steps{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:step}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px 24px}
+.step::before{counter-increment:step;content:"0" counter(step);font-size:1.9rem;font-weight:700;color:var(--accent);opacity:.9;line-height:1}
+.step h4{margin:14px 0 8px;font-size:16px}
+.step p{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- CTA ---------- */
+.cta-wrap{padding:0 0 clamp(64px,9vw,108px)}
+.cta{background:linear-gradient(150deg,#0d2740,#1a4a78);border-radius:26px;padding:clamp(38px,6vw,66px);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(200,163,124,.32),transparent 70%);top:-170px;right:-120px}
+.cta>div,.cta .btn{position:relative;z-index:1}
+.cta h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:10px;letter-spacing:-.01em}
+.cta p{color:rgba(232,238,245,.8)}
+.cta-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- 联系 ---------- */
+.contact-grid{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start}
+.info-list{display:grid;gap:16px}
+.c-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.c-icon{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.c-icon svg{width:20px;height:20px}
+.c-item b{display:block;font-size:15px;margin-bottom:2px}
+.c-item p,.c-item a{font-size:14px;color:var(--ink-2);display:block}
+.c-item a:hover{color:var(--primary)}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,38px);display:grid;gap:18px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form label{font-size:13.5px;font-weight:600;display:grid;gap:8px;color:var(--ink)}
+.form input,.form select,.form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd;font:inherit;font-size:14.5px;color:var(--ink);transition:border-color .25s ease,box-shadow .25s ease}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(18,57,95,.12)}
+.form textarea{min-height:130px;resize:vertical}
+.form .btn{justify-content:center;width:100%}
+.form-note{font-size:12.5px;color:var(--ink-3);text-align:center}
+
+/* ---------- 页脚 ---------- */
+.footer{background:#0b2138;color:#9fb3c6;padding:64px 0 0}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:44px}
+.f-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:17px;margin-bottom:14px}
+.f-col p{font-size:14px;max-width:360px}
+.f-col h4{font-size:14px;color:#fff;margin-bottom:14px;letter-spacing:.05em}
+.f-col a,.f-col span{display:block;padding:5px 0;font-size:14px;transition:color .25s ease}
+.f-col a:hover{color:#fff}
+.f-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding:20px 0;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ---------- 灯箱 / Toast ---------- */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(8,18,32,.92);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s ease}
+.lightbox.on{opacity:1}
+.lightbox[hidden]{display:none}
+.lb-back{position:absolute;inset:0;cursor:zoom-out}
+#lbImg{max-width:88vw;max-height:82vh;object-fit:contain;border-radius:8px;position:relative;z-index:1;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-btn{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;display:grid;place-items:center;transition:background .25s ease}
+.lb-btn:hover{background:rgba(255,255,255,.25)}
+.lb-prev{left:22px;top:50%;transform:translateY(-50%)}
+.lb-next{right:22px;top:50%;transform:translateY(-50%)}
+.lb-close{position:absolute;right:20px;top:18px;z-index:2}
+.lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:13px;z-index:2;letter-spacing:.05em}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#0e2740;color:#fff;padding:13px 22px;border-radius:999px;font-size:14px;box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transition:all .3s ease;z-index:120;max-width:90vw;text-align:center}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:960px){
+  .nav-links{display:none}
+  .nav-cta .btn{display:none}
+  .hamburger{display:flex}
+  .drawer{display:flex}
+  .about-intro{grid-template-columns:1fr;max-width:480px}
+  .contact-grid{grid-template-columns:1fr}
+  .pn{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media (max-width:600px){
+  .f-row{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .hero-stats{gap:22px}
+  .hero-stats>div{min-width:calc(50% - 11px)}
+  .f-grid{grid-template-columns:1fr}
+  .lb-prev{left:8px}
+  .lb-next{right:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 导航栏（滚动后毛玻璃半透明） ============ -->
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a class="brand" href="#/"><span class="brand-mark">3D</span>林舟 · 结构设计</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#/" data-nav="/">首页</a>
+      <a href="#/works" data-nav="works">作品</a>
+      <a href="#/services" data-nav="services">服务</a>
+      <a href="#/about" data-nav="about">关于</a>
+      <a href="#/contact" data-nav="contact">联系</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-small" href="#/contact">免费咨询</a>
+      <button class="hamburger" id="hamburger" aria-label="打开菜单" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#/" data-nav="/">首页</a>
+    <a href="#/works" data-nav="works">作品</a>
+    <a href="#/services" data-nav="services">服务</a>
+    <a href="#/about" data-nav="about">关于</a>
+    <a href="#/contact" data-nav="contact">联系</a>
+    <a class="btn btn-primary" href="#/contact">免费咨询</a>
+  </div>
+</header>
+
+<!-- ============ 页面容器（路由渲染） ============ -->
+<main id="app"></main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-col">
+        <div class="f-brand"><span class="brand-mark">3D</span>林舟 · 产品3D结构设计</div>
+        <p>面向制造业B端客户，提供从概念到量产的结构设计服务。可靠、规范、可交付。</p>
+      </div>
+      <div class="f-col">
+        <h4>快速导航</h4>
+        <a href="#/works">作品集</a>
+        <a href="#/services">服务范围</a>
+        <a href="#/about">关于我</a>
+        <a href="#/contact">联系我</a>
+      </div>
+      <div class="f-col">
+        <h4>联系方式</h4>
+        <a href="mailto:designer@example.com">designer@example.com（替换为真实邮箱）</a>
+        <a href="tel:13800000000">138-0000-0000（替换为真实电话）</a>
+        <span>中国 · 深圳 ｜ 支持远程合作</span>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 林舟 · 产品3D结构设计师</span>
+      <span>SolidWorks · Creo · KeyShot</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 图片灯箱 ============ -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-back" id="lbClose" aria-label="关闭大图"></button>
+  <img id="lbImg" alt="项目大图">
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="下一张">›</button>
+  <button class="lb-btn lb-close" id="lbCloseBtn" aria-label="关闭">×</button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   站点数据
+   - 线上部署后优先 fetch('works.json')（由后台 CMS 更新）
+   - 本地双击预览时 fetch 不可用，自动回退到下方内置数据
+   ============================================================ */
+const FALLBACK_WORKS=[
+  {id:"w01",title:"智能工业手持终端",industry:"工业设备",year:"2025",client:"宁波某自动化装备公司",duration:"10周",tools:"SolidWorks · KeyShot",service:"整机结构设计 · 散热与防护",summary:"面向数字化产线的手持数据终端，IP65 三防结构，-20~60℃ 宽温运行。",overview:"面向制造业数字化产线的手持数据采集终端。整机采用镁铝合金中框配合双色注塑包胶，通过跌落仿真优化棱角缓冲结构；内部主板、电池、屏幕分区布局，独立散热风道保证长时间连续扫描不降频；双层密封圈加泄压阀结构实现 IP65 防护。",cover:"images/placeholder-1.svg",images:["images/placeholder-1.svg","images/placeholder-2.svg","images/placeholder-3.svg"],highlights:["镁铝合金中框，1.8m 六面跌落通过","IP65 防护：双层密封圈 + 泄压阀","宽温散热设计：风道 + 导热硅脂","可拆卸电池仓，支持产线快速换电"],tags:["结构设计","IP防护","散热"]},
+  {id:"w02",title:"便携式医疗监护仪",industry:"医疗设备",year:"2024",client:"深圳某医疗器械公司",duration:"8周",tools:"Creo · KeyShot",service:"外观结构设计 · 安规落地",summary:"家用与诊所级便携监护仪，18mm 超薄机身与医疗级外观工艺。",overview:"面向基层医疗场景的便携多参数监护仪。外壳采用医疗级 PC+ABS 阻燃材料，整机厚度控制在 18mm 内；内部支架集成天线与屏蔽结构，满足 GB 9706 安规要求；硅胶按键与整机密封设计，支持日常酒精擦拭消毒。",cover:"images/placeholder-2.svg",images:["images/placeholder-2.svg","images/placeholder-4.svg","images/placeholder-5.svg"],highlights:["18mm 超薄机身堆叠","医疗级阻燃材料与圆角设计","按键区整机密封，支持酒精消毒","内部屏蔽支架，EMC 一次通过"],tags:["医疗","超薄","安规"]},
+  {id:"w03",title:"无线降噪耳机",industry:"消费电子",year:"2024",client:"广州某音频品牌",duration:"12周",tools:"SolidWorks · ANSYS",service:"结构设计 · 声学腔体仿真",summary:"头戴式主动降噪耳机，声学腔体与结构一体化设计。",overview:"头戴式 ANC 耳机结构设计。耳壳声学腔体通过有限元仿真优化，配合密封耳垫实现 -38dB 降噪深度；头梁采用不锈钢内衬加记忆海绵，整机重量控制在 245g；转轴机构通过 2 万次开合寿命测试。",cover:"images/placeholder-3.svg",images:["images/placeholder-3.svg","images/placeholder-6.svg","images/placeholder-1.svg"],highlights:["声学腔体仿真，降噪深度 -38dB","轻量化设计：整机 245g","转轴 2 万次开合寿命","包布耳垫，佩戴压力均衡"],tags:["声学","轻量化","消费电子"]},
+  {id:"w04",title:"智能扫地机器人",industry:"智能硬件",year:"2023",client:"苏州某智能家电企业",duration:"16周",tools:"Creo · SolidWorks",service:"整机结构设计 · 传动机构",summary:"自清洁扫拖一体机器人，模块化整机堆叠与水箱结构设计。",overview:"扫拖一体机器人整机结构。底盘采用四轮驱动加传感器模组布局，通过模块化设计降低组装工时 30%；清水与污水双水箱及基站对位结构，配合密封硅胶管路实现自清洁；上盖卡扣与防呆设计，用户可无工具拆洗。",cover:"images/placeholder-4.svg",images:["images/placeholder-4.svg","images/placeholder-7.svg","images/placeholder-2.svg"],highlights:["模块化底盘，组装工时 -30%","双水箱自清洁密封结构","无工具拆洗上盖设计","碰撞缓冲机构，寿命可靠"],tags:["整机堆叠","传动","模块化"]},
+  {id:"w05",title:"车载HUD抬头显示器",industry:"车载电子",year:"2024",client:"上海某智能座舱供应商",duration:"14周",tools:"Creo · Abaqus",service:"结构设计 · 热与振动仿真",summary:"前装级 HUD，-40~85℃ 工况下的光学结构稳定性设计。",overview:"车载 HUD 结构设计，采用镁合金散热支架保证 -40~85℃ 工况下光路稳定；自由曲面反射镜通过六自由度调节机构装配校正；整机通过振动、盐雾与紫外老化测试，满足前装车规要求。",cover:"images/placeholder-5.svg",images:["images/placeholder-5.svg","images/placeholder-8.svg","images/placeholder-3.svg"],highlights:["镁合金散热支架，光路热稳定","反射镜六自由度调节机构","车规级振动与盐雾验证","DMS 摄像头模组集成"],tags:["车载","车规","光学"]},
+  {id:"w06",title:"工业视觉检测相机",industry:"工业设备",year:"2025",client:"杭州某机器视觉公司",duration:"9周",tools:"SolidWorks · KeyShot",service:"结构设计 · 精密机构",summary:"高分辨率工业相机，航空铝机身与精密调焦结构设计。",overview:"高精度工业视觉相机结构设计。机身采用航空铝 CNC 一体成型，配合 O 型圈与干燥剂仓实现 IP67 防护；镜头通过精密螺纹与锁紧环调焦，保证装配后光轴一致性；整机散热鳍片与智能风扇冗余设计。",cover:"images/placeholder-6.svg",images:["images/placeholder-6.svg","images/placeholder-1.svg","images/placeholder-4.svg"],highlights:["航空铝一体机身，IP67 防护","精密调焦机构，光轴一致","干燥剂仓防雾设计","冗余散热：鳍片 + 智能风扇"],tags:["精密机构","IP67","工业相机"]},
+  {id:"w07",title:"户外储能电源",industry:"新能源",year:"2023",client:"深圳某储能品牌",duration:"12周",tools:"Creo · ANSYS",service:"结构设计 · 电池包安全",summary:"大容量便携储能电源，电芯分区阻燃与跌落安全设计。",overview:"便携储能电源结构设计。电芯支架采用阻燃 PC 分区隔离，配合铝制散热底板与 BMS 热管理联动；外壳加强筋与跌落缓冲结构通过 UN38.3 运输测试；提手与接口布局经过人机工程优化。",cover:"images/placeholder-7.svg",images:["images/placeholder-7.svg","images/placeholder-2.svg","images/placeholder-5.svg"],highlights:["阻燃分区电芯支架，安全冗余","铝制散热底板 + BMS 联动","UN38.3 跌落测试通过","人机工程提手与接口布局"],tags:["新能源","电池包","安全"]},
+  {id:"w08",title:"智能门锁",industry:"智能家居",year:"2025",client:"中山某智能锁企业",duration:"10周",tools:"SolidWorks · KeyShot",service:"整机结构 · 传动与安防",summary:"全自动智能门锁，行星齿轮传动与防撬结构设计。",overview:"智能门锁整机结构设计。锁体采用行星齿轮减速传动，电机离合机构经 10 万次寿命验证；前面板一体化压铸加防撬结构，通过国标防盗等级测试；内部 PCB 与电池仓模块化，支持快装快卸。",cover:"images/placeholder-8.svg",images:["images/placeholder-8.svg","images/placeholder-3.svg","images/placeholder-6.svg"],highlights:["行星齿轮传动，10 万次寿命","一体化压铸前面板，防撬设计","模块化内衬，快装结构","离合机构双重冗余"],tags:["传动机构","安防","智能家居"]}
+];
+let WORKS=[];
+
+/* 线上读取 works.json（后台CMS写入），失败则使用内置数据（本地预览） */
+async function loadWorks(){
+  try{
+    const r=await fetch('works.json',{cache:'no-store'});
+    if(!r.ok) throw new Error('http');
+    const d=await r.json();
+    if(Array.isArray(d.works)&&d.works.length){ WORKS=d.works; return; }
+    throw new Error('empty');
+  }catch(e){ WORKS=FALLBACK_WORKS; }
+}
+
+/* ============================================================
+   工具函数
+   ============================================================ */
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS={
+  arrowR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  chevronD:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+  cube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+  cpu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+  briefcase:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>'
+};
+const icon=n=>ICONS[n]||'';
+
+/* ============================================================
+   路由（hash 路由：#/ 首页  #/works 作品  #/works/xxx 详情
+            #/about 关于  #/services 服务  #/contact 联系）
+   ============================================================ */
+let state={page:'home',id:null,filter:'全部',pageNo:1};
+function parseHash(){
+  const h=location.hash.replace(/^#\/?/,'').split('/');
+  state.page=h[0]||'home';
+  state.id=h[1]||null;
+  if(state.page!=='works'){state.filter='全部';state.pageNo=1;}
+}
+function router(){
+  parseHash();
+  if(state.page==='works'&&state.id){ renderWorkDetail(state.id); }
+  else if(state.page==='works'){ renderWorks(); }
+  else if(state.page==='about'){ renderAbout(); }
+  else if(state.page==='services'){ renderServices(); }
+  else if(state.page==='contact'){ renderContact(); }
+  else { renderHome(); }
+  window.scrollTo(0,0);
+  document.body.classList.toggle('route-home',state.page==='home');
+  setActiveNav();
+  observeReveals();
+}
+function setActiveNav(){
+  const key=state.page==='home'?'/':state.page;
+  document.querySelectorAll('.nav-links a,.drawer a[data-nav]').forEach(a=>{
+    a.classList.toggle('active',a.dataset.nav===key);
+  });
+}
+
+/* ============================================================
+   页面模板
+   ============================================================ */
+function workCard(w,i){
+  return `<a class="work-card reveal" href="#/works/${esc(w.id)}" style="--d:${(i%3)*.06}s">
+    <span class="card-media"><img src="${esc(w.cover)}" alt="${esc(w.title)}" loading="lazy"></span>
+    <span class="card-body">
+      <span class="card-top"><span class="tag">${esc(w.industry)}</span><span class="card-year">${esc(w.year)}</span></span>
+      <h3>${esc(w.title)}</h3>
+      <p>${esc(w.summary)}</p>
+      <span class="card-tags">${(w.tags||[]).slice(0,3).map(t=>`<i class="mini-tag">${esc(t)}</i>`).join('')}</span>
+    </span>
+  </a>`;
+}
+
+/* ---------- 首页 ---------- */
+function renderHome(){
+  const featured=WORKS.slice(0,6);
+  const abilities=[
+    {icon:'cube',t:'整机结构设计',d:'产品堆叠、内部布局、传动机构与可靠性设计，兼顾性能、成本与可制造性。'},
+    {icon:'pen',t:'外观与CMF落地',d:'造型建模、材质工艺落地，让外观方案可量产、可复制、可交付。'},
+    {icon:'cpu',t:'结构仿真验证',d:'跌落、强度、散热仿真前置把关，在打样前发现并消除风险。'},
+    {icon:'layers',t:'手板与试产跟线',d:'3D打印/CNC手板、模具评审、试产问题闭环，全程跟到量产。'}
+  ];
+  const steps=[
+    {t:'需求沟通',d:'明确产品定位、使用场景与量产目标，输出需求清单。'},
+    {t:'方案与报价',d:'结构可行性评估，给出周期、报价与交付物清单。'},
+    {t:'设计迭代',d:'建模、仿真、评审多轮迭代，关键节点与客户确认。'},
+    {t:'打样交付',d:'手板验证、试产支持，交付图纸、BOM 与工艺文档。'}
+  ];
+  const app=$('#app');
+  app.innerHTML=`
+  <section class="hero">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div>
+    <div class="container hero-in">
+      <div class="hero-copy reveal in">
+        <span class="chip chip-dark">产品3D结构设计师 · 自由职业</span>
+        <h1>把可靠的工程结构，交付给<em>可量产</em>的产品</h1>
+        <p class="lead">10年产品结构设计经验，专注制造业B端产品：从整机堆叠、结构仿真到手板跟产，一站式交付。</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#/works">查看作品 ${icon('arrowR')}</a>
+          <a class="btn btn-ghost" href="#/contact">预约咨询</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>10+</b><span>年结构设计经验</span></div>
+          <div><b>120+</b><span>量产落地项目</span></div>
+          <div><b>98%</b><span>一次试模通过率</span></div>
+          <div><b>30+</b><span>制造业B端客户</span></div>
+        </div>
+      </div>
+    </div>
+    <button class="hero-scroll" data-scroll="#featured" aria-label="向下浏览">${icon('chevronD')}</button>
+  </section>
+
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="chip">精选作品</span>
+        <h2>近期代表项目</h2>
+        <p>覆盖工业设备、医疗、消费电子等领域的完整结构设计案例。</p>
+      </div>
+      <div class="grid grid-3">${featured.map(workCard).join('')}</div>
+      <div class="sec-more reveal">
+        <a class="btn btn-outline" href="#/works">查看全部作品 ${icon('arrowR')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="chip">核心能力</span>
+        <h2>四项能力，贯穿设计到量产</h2>
+        <p>从一张草图到产线落地，每一环节都有明确交付物。</p>
+      </div>
+      <div class="grid grid-4">
+        ${abilities.map((a,i)=>`
+        <div class="svc-card reveal" style="--d:${i*.06}s">
+          <span class="svc-icon">${icon(a.icon)}</span>
+          <h3>${a.t}</h3>
+          <p>${a.d}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="chip">合作流程</span>
+        <h2>四步，启动你的项目</h2>
+        <p>流程透明、节点明确，随时了解项目进展。</p>
+      </div>
+      <div class="steps">
+        ${steps.map((s,i)=>`<div class="step reveal" style="--d:${i*.06}s"><h4>${s.t}</h4><p>${s.d}</p></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-wrap">
+    <div class="container">
+      <div class="cta reveal">
+        <div>
+          <h2>有产品需要结构设计？</h2>
+          <p>10年经验、120+量产项目。支持远程协作，紧急项目可加急。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-accent" href="#/contact">预约免费咨询</a>
+          <a class="btn btn-ghost" href="#/works">浏览作品</a>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- 作品列表页（行业筛选 + 分页） ---------- */
+function pagerHTML(p,t){
+  const btns=[];
+  for(let i=1;i<=t;i++){ btns.push(`<button class="pg-btn ${i===p?'on':''}" data-pg="${i}">${i}</button>`); }
+  return `<nav class="pager" aria-label="分页">
+    <button class="pg-btn" data-pg="${p-1}" ${p===1?'disabled':''}>‹</button>
+    ${btns.join('')}
+    <button class="pg-btn" data-pg="${p+1}" ${p===t?'disabled':''}>›</button>
+  </nav>`;
+}
+function renderWorks(){
+  const industries=['全部',...new Set(WORKS.map(w=>w.industry))];
+  const filtered=WORKS.filter(w=>state.filter==='全部'||w.industry===state.filter);
+  const per=6;
+  const total=Math.max(1,Math.ceil(filtered.length/per));
+  if(state.pageNo>total){ state.pageNo=1; }
+  const pageWorks=filtered.slice((state.pageNo-1)*per,state.pageNo*per);
+  const app=$('#app');
+  app.innerHTML=`
+  <section class="page-head">
+    <div class="container">
+      <span class="chip chip-dark">作品集</span>
+      <h1>全部作品</h1>
+      <p>按行业筛选，浏览各领域结构设计案例。</p>
+    </div>
+  </section>
+  <section class="section stack">
+    <div class="container">
+      <div class="filter-bar">
+        ${industries.map(f=>`<button class="filter-btn ${f===state.filter?'on':''}" data-filter="${esc(f)}">${esc(f)}</button>`).join('')}
+      </div>
+      ${pageWorks.length?`<div class="grid grid-3">${pageWorks.map(workCard).join('')}</div>`:'<div class="empty">该分类下暂无作品</div>'}
+      ${total>1?pagerHTML(state.pageNo,total):''}
+    </div>
+  </section>`;
+  app.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{
+    state.filter=b.dataset.filter; state.pageNo=1; renderWorks();
+  }));
+  app.querySelectorAll('[data-pg]:not(:disabled)').forEach(b=>b.addEventListener('click',()=>{
+    state.pageNo=+b.dataset.pg; renderWorks();
+  }));
+}
+
+/* ---------- 作品详情页（信息栏/概述/亮点/多图/上下篇） ---------- */
+function renderWorkDetail(id){
+  const w=WORKS.find(x=>x.id===id);
+  if(!w){ renderWorks(); return; }
+  const idx=WORKS.indexOf(w);
+  const prev=WORKS[(idx-1+WORKS.length)%WORKS.length];
+  const next=WORKS[(idx+1)%WORKS.length];
+  const app=$('#app');
+  app.innerHTML=`
+  <section class="detail-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="#/works">作品</a> / ${esc(w.industry)}</div>
+      <h1 class="detail-title">${esc(w.title)}</h1>
+      <div class="detail-meta">
+        <span class="d-meta"><b>${esc(w.industry)}</b>行业</span>
+        <span class="d-meta"><b>${esc(w.year)}</b>年份</span>
+        <span class="d-meta"><b>${esc(w.duration)}</b>周期</span>
+        <span class="d-meta"><b>${esc(w.service)}</b>服务</span>
+      </div>
+      <img class="cover-img" src="${esc(w.cover)}" alt="${esc(w.title)}">
+    </div>
+  </section>
+  <section class="detail-sec">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-cell"><span>客户</span><b>${esc(w.client)}</b></div>
+        <div class="info-cell"><span>项目周期</span><b>${esc(w.duration)}</b></div>
+        <div class="info-cell"><span>使用工具</span><b>${esc(w.tools)}</b></div>
+        <div class="info-cell"><span>服务内容</span><b>${esc(w.service)}</b></div>
+      </div>
+      <div class="overview">
+        <h2 class="sec-title">项目概述</h2>
+        <p>${esc(w.overview)}</p>
+      </div>
+      <div class="hl-wrap">
+        <h2 class="sec-title">设计亮点</h2>
+        <div class="hl-grid">
+          ${(w.highlights||[]).map((h,i)=>`<div class="hl-card reveal" style="--d:${i*.06}s"><span class="hl-num">0${i+1}</span><p>${esc(h)}</p></div>`).join('')}
+        </div>
+      </div>
+      <h2 class="sec-title">项目图片</h2>
+      <div class="gallery">
+        ${(w.images&&w.images.length?w.images:[w.cover]).map((im,i)=>`<figure class="g-item reveal" data-zoom="${esc(im)}" style="--d:${i*.05}s"><img src="${esc(im)}" alt="${esc(w.title)} ${i+1}" loading="lazy"></figure>`).join('')}
+      </div>
+      <nav class="pn">
+        <a class="pn-card" href="#/works/${esc(prev.id)}"><span class="pn-label">上一篇</span><b>${esc(prev.title)}</b></a>
+        <a class="pn-card next" href="#/works/${esc(next.id)}"><span class="pn-label">下一篇</span><b>${esc(next.title)}</b></a>
+      </nav>
+    </div>
+  </section>`;
+}
+
+/* ---------- 关于我（简介/技能栈/项目履历） ---------- */
+function renderAbout(){
+  const skills=[
+    ['整机结构设计',92],['外观与CMF落地',86],['3D建模与工程出图',95],['模具与注塑工艺',88],
+    ['散热与热仿真',78],['公差分析与DFM',90],['手板打样与跟产',85],['有限元仿真',74]
+  ];
+  const timeline=[
+    {y:'2022 - 至今',t:'自由职业 · 产品结构设计',d:'独立承接制造业B端客户结构设计项目，累计交付40+个量产项目，客户复购率80%。'},
+    {y:'2019 - 2022',t:'高级结构工程师 · 深圳某消费电子公司',d:'主导智能硬件整机结构设计，负责模具评审、试产跟线及量产问题闭环。'},
+    {y:'2015 - 2019',t:'结构工程师 · 东莞某工业设备公司',d:'参与工业设备、检测仪器结构设计，掌握钣金、机加与注塑多种工艺。'}
+  ];
+  const app=$('#app');
+  app.innerHTML=`
+  <section class="page-head">
+    <div class="container">
+      <span class="chip chip-dark">关于我</span>
+      <h1>把细节做对，让量产顺利</h1>
+      <p>10年结构设计生涯，服务过的产品从手持终端到车载设备。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="about-intro">
+        <div class="avatar reveal"><img src="images/avatar.svg" alt="设计师头像（替换为真实照片）"></div>
+        <div class="reveal">
+          <h2>你好，我是林舟</h2>
+          <p>资深产品3D结构设计师，10年深耕制造业产品开发。我擅长在成本、工艺与体验之间找到平衡，让设计不仅能做出来，更能稳定量产。</p>
+          <p>服务过自动化装备、医疗器械、消费电子、车载电子等行业的B端客户，累计交付120+量产项目，一次试模通过率98%。</p>
+        </div>
+      </div>
+
+      <div class="sec-head reveal">
+        <span class="chip">技能栈</span>
+        <h2>设计工具与工艺能力</h2>
+      </div>
+      <div class="skills">
+        ${skills.map((s,i)=>`<div class="skill reveal" style="--d:${i*.05}s">
+          <div class="sk-head"><b>${s[0]}</b><span>${s[1]}%</span></div>
+          <div class="bar"><i style="--w:${s[1]}%"></i></div>
+        </div>`).join('')}
+      </div>
+
+      <div class="sec-head reveal" style="margin-top:72px">
+        <span class="chip">项目履历</span>
+        <h2>职业路径</h2>
+      </div>
+      <div class="tl">
+        ${timeline.map(t=>`<div class="tl-item reveal"><span class="tl-year">${t.y}</span><h4>${t.t}</h4><p>${t.d}</p></div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- 服务范围（5项服务） ---------- */
+function renderServices(){
+  const services=[
+    {icon:'cube',t:'产品结构设计',d:'从产品定义到可量产的结构方案，覆盖整机堆叠、内部布局、传动机构与可靠性设计。',list:['整机堆叠与内部布局','传动与运动机构设计','密封与防护设计','DFM/DFA 可制造性评审']},
+    {icon:'pen',t:'外观设计与CMF落地',d:'在造型与工艺之间找到平衡，输出可落地、可量产的外观方案与工艺规范。',list:['外观建模与造型优化','配色、纹理与表面处理','手板外观验证','CMF 工艺规范输出']},
+    {icon:'edit',t:'3D建模与工程出图',d:'规范的建模流程与工程文件，保证下游模具、供应商可直接使用。',list:['三维建模（SolidWorks/Creo）','2D工程图与公差标注','BOM 与装配工艺文件','图纸版本与变更管理']},
+    {icon:'layers',t:'手板打样与试产跟线',d:'连接设计与制造，跟进打样、试产全程，快速闭环问题。',list:['3D打印/CNC 手板','模具评审与开模跟进','试产问题分析与改善','量产质量跟踪']},
+    {icon:'cpu',t:'结构仿真与优化',d:'用仿真在打样前发现问题，节省成本与周期。',list:['跌落与强度仿真','散热与热管理仿真','模态与振动分析','轻量化与成本优化']}
+  ];
+  const app=$('#app');
+  app.innerHTML=`
+  <section class="page-head">
+    <div class="container">
+      <span class="chip chip-dark">服务范围</span>
+      <h1>五项服务，按需组合</h1>
+      <p>可以承接单项，也可以从结构设计一路跟到量产交付。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="svc-grid">
+        ${services.map((s,i)=>`
+        <div class="svc-card reveal" style="--d:${i*.06}s">
+          <span class="svc-icon">${icon(s.icon)}</span>
+          <h3>${s.t}</h3>
+          <p>${s.d}</p>
+          <ul class="svc-list">${s.list.map(x=>`<li>${icon('check')}${x}</li>`).join('')}</ul>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+  <div class="cta-wrap">
+    <div class="container">
+      <div class="cta reveal">
+        <div>
+          <h2>不确定需要哪项服务？</h2>
+          <p>发一份需求描述，我会在24小时内给出建议与报价。</p>
+        </div>
+        <div class="cta-actions"><a class="btn btn-accent" href="#/contact">免费咨询 ${icon('arrowR')}</a></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- 联系我（联系方式 + 咨询表单） ---------- */
+function renderContact(){
+  const app=$('#app');
+  app.innerHTML=`
+  <section class="page-head">
+    <div class="container">
+      <span class="chip chip-dark">联系我</span>
+      <h1>聊聊你的产品项目</h1>
+      <p>留下需求，24小时内回复。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="info-list">
+          <div class="c-item reveal">
+            <span class="c-icon">${icon('mail')}</span>
+            <div><b>邮箱</b><a href="mailto:designer@example.com">designer@example.com（替换为真实邮箱）</a></div>
+          </div>
+          <div class="c-item reveal">
+            <span class="c-icon">${icon('phone')}</span>
+            <div><b>电话 / 微信</b><a href="tel:13800000000">138-0000-0000（替换为真实电话）</a></div>
+          </div>
+          <div class="c-item reveal">
+            <span class="c-icon">${icon('pin')}</span>
+            <div><b>所在地</b><p>中国 · 深圳，支持远程合作</p></div>
+          </div>
+          <div class="c-item reveal">
+            <span class="c-icon">${icon('briefcase')}</span>
+            <div><b>合作方式</b><p>单项外包 / 长期合作 / 紧急加急</p></div>
+          </div>
+        </div>
+
+        <form class="form reveal" id="contactForm" name="contact" data-netlify="true" method="POST">
+          <input type="hidden" name="form-name" value="contact">
+          <div class="f-row">
+            <label>您的姓名<input type="text" name="name" required placeholder="如何称呼您"></label>
+            <label>公司名称<input type="text" name="company" placeholder="公司或品牌（选填）"></label>
+          </div>
+          <div class="f-row">
+            <label>联系电话<input type="tel" name="phone" required placeholder="方便电话沟通"></label>
+            <label>邮箱<input type="email" name="email" required placeholder="name@example.com"></label>
+          </div>
+          <label>需要的服务
+            <select name="service" required>
+              <option value="">请选择</option>
+              <option>产品结构设计</option>
+              <option>外观设计与CMF落地</option>
+              <option>3D建模与工程出图</option>
+              <option>手板打样与试产跟线</option>
+              <option>结构仿真与优化</option>
+              <option>其他 / 暂不确定</option>
+            </select>
+          </label>
+          <label>需求描述<textarea name="message" required placeholder="产品类型、量产目标、当前阶段、期望周期…"></textarea></label>
+          <button class="btn btn-primary" type="submit">提交咨询 ${icon('send')}</button>
+          <p class="form-note">提交后信息将同步至后台，1个工作日内回复。</p>
+        </form>
+      </div>
+    </div>
+  </section>`;
+  const form=$('#contactForm');
+  form.addEventListener('submit',handleContact);
+}
+
+/* 联系表单：同步至 Netlify Forms 后台；本地预览时给出提示 */
+async function handleContact(e){
+  e.preventDefault();
+  const form=e.target;
+  const btn=form.querySelector('button[type=submit]');
+  btn.disabled=true; btn.textContent='提交中…';
+  try{
+    const fd=new FormData(form);
+    const res=await fetch('/',{method:'POST',body:fd,headers:{'Accept':'application/x-www-form-urlencoded;charset=UTF-8'}});
+    if(!res.ok) throw new Error('http');
+    showToast('提交成功！信息已同步至后台，将尽快与您联系。');
+    form.reset();
+  }catch(err){
+    showToast('表单已提交（当前为本地预览，上线后自动同步至后台）。');
+    form.reset();
+  }finally{
+    btn.disabled=false; btn.textContent='提交咨询';
+  }
+}
+
+/* ============================================================
+   导航 / 滚动视差 / 动效 / 灯箱 / Toast
+   ============================================================ */
+function initNav(){
+  const nav=$('#nav'), hb=$('#hamburger'), drawer=$('#drawer');
+  const onScroll=()=>{ nav.classList.toggle('nav--scrolled',window.scrollY>14); };
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  hb.addEventListener('click',()=>{
+    const open=drawer.classList.toggle('open');
+    hb.classList.toggle('open',open);
+    hb.setAttribute('aria-expanded',open);
+    document.body.style.overflow=open?'hidden':'';
+  });
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    drawer.classList.remove('open'); hb.classList.remove('open');
+    document.body.style.overflow='';
+  }));
+  /* 首屏滚动视差：更新 --py-a / --py-b */
+  let ticking=false;
+  const onRaf=()=>{
+    const y=window.scrollY;
+    const rs=document.documentElement.style;
+    rs.setProperty('--py-a',Math.max(-160,Math.round(-y*.28))+'px');
+    rs.setProperty('--py-b',Math.min(120,Math.round(y*.16))+'px');
+    ticking=false;
+  };
+  window.addEventListener('scroll',()=>{
+    if(!ticking){ ticking=true; requestAnimationFrame(onRaf); }
+  },{passive:true});
+}
+
+let io=null;
+function observeReveals(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+    return;
+  }
+  if(io) io.disconnect();
+  io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+
+/* 灯箱 */
+let lbImgs=[],lbIdx=0;
+function openLB(imgs,i){
+  lbImgs=imgs; lbIdx=i; updateLB();
+  const lb=$('#lightbox');
+  lb.hidden=false;
+  requestAnimationFrame(()=>lb.classList.add('on'));
+  document.body.style.overflow='hidden';
+}
+function closeLB(){
+  const lb=$('#lightbox');
+  lb.classList.remove('on');
+  document.body.style.overflow='';
+  setTimeout(()=>{ lb.hidden=true; },300);
+}
+function updateLB(){
+  $('#lbImg').src=lbImgs[lbIdx];
+  $('#lbCount').textContent=(lbIdx+1)+' / '+lbImgs.length;
+}
+function initLightbox(){
+  $('#lbClose').addEventListener('click',closeLB);
+  $('#lbCloseBtn').addEventListener('click',closeLB);
+  $('#lbPrev').addEventListener('click',e=>{ e.stopPropagation(); lbIdx=(lbIdx-1+lbImgs.length)%lbImgs.length; updateLB(); });
+  $('#lbNext').addEventListener('click',e=>{ e.stopPropagation(); lbIdx=(lbIdx+1)%lbImgs.length; updateLB(); });
+  document.addEventListener('keydown',e=>{
+    if($('#lightbox').hidden) return;
+    if(e.key==='Escape') closeLB();
+    if(e.key==='ArrowLeft'){ lbIdx=(lbIdx-1+lbImgs.length)%lbImgs.length; updateLB(); }
+    if(e.key==='ArrowRight'){ lbIdx=(lbIdx+1)%lbImgs.length; updateLB(); }
+  });
+  /* 事件委托：点击项目图打开灯箱；按钮平滑滚动到区块 */
+  document.addEventListener('click',e=>{
+    const fig=e.target.closest('[data-zoom]');
+    if(fig){
+      const imgs=[...document.querySelectorAll('.g-item')].map(f=>f.dataset.zoom);
+      openLB(imgs,imgs.indexOf(fig.dataset.zoom));
+      return;
+    }
+    const sc=e.target.closest('[data-scroll]');
+    if(sc){
+      e.preventDefault();
+      const el=document.querySelector(sc.dataset.scroll);
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    }
+  });
+}
+
+/* Toast 提示 */
+let toastTimer=null;
+function showToast(msg){
+  const t=$('#toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ============ 启动 ============ */
+(async function init(){
+  await loadWorks();
+  initNav();
+  initLightbox();
+  router();
+  window.addEventListener('hashchange',router);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+﻿# ============================================================
+# Netlify 部署配置（含后台 CMS）
+# ============================================================
+[build]
+  publish = "."      # 直接发布仓库根目录，无需构建命令
+
+# 让 /admin 直接打开后台
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+# 内容文件不缓存，保证后台保存后前端即时同步
+[[headers]]
+  for = "/works.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
